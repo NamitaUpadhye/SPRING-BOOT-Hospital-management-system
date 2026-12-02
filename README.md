@@ -98,3 +98,5 @@ curl "http://localhost:8080/api/v1/patients/reports/doctor?doctor=Dr.%20Meera%20
 - **Access denied for user 'root'**: update the MySQL password in `application.properties`.
 - **Port 8080 busy**: change `server.port`.
 - **Page looks unstyled**: the browser needs internet for the Bootstrap CDN.
+- 
+https://spring-boot-hospital-management-system-s278.onrender.com/
