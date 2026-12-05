@@ -106,6 +106,9 @@ public class PatientServiceImpl implements PatientService {
     private void validate(PatientDTO dto) {
         if (dto == null) throw new InvalidPatientException("Patient data is required");
         if (isBlank(dto.getPatientName())) throw new InvalidPatientException("Patient name is required");
+        if (!dto.getPatientName().matches("[A-Za-z ]+")) {
+            throw new InvalidPatientException("Patient name must contain only letters (A-Z, a-z) and spaces");
+        }
         if (dto.getAge() == null || dto.getAge() < 0 || dto.getAge() > 120) {
             throw new InvalidPatientException("Age must be between 0 and 120");
         }
