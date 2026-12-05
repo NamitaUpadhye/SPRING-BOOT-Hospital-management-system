@@ -242,6 +242,8 @@
             const el = $('#' + id);
             el.setCustomValidity(el.value.trim() ? '' : 'required');
         });
+        const nm = $('#patientName');
+        if (nm.value.trim() && !/^[A-Za-z ]+$/.test(nm.value)) nm.setCustomValidity('letters only');
         const age = $('#age');
         const n = Number(age.value);
         age.setCustomValidity(age.value !== '' && Number.isInteger(n) && n >= 0 && n <= 120 ? '' : 'invalid');
@@ -360,6 +362,44 @@
 
     $('#ailmentSelect').addEventListener('change', () => onChoice($('#ailmentSelect'), $('#ailmentOther'), $('#ailment')));
     $('#doctorSelect').addEventListener('change', () => onChoice($('#doctorSelect'), $('#doctorOther'), $('#assignedDoctor')));
+
+    // ---------- Patient name: only letters (A-Z, a-z) and spaces, blocked while typing ----------
+    const nameInput = $('#patientName');
+    const nameHint = document.createElement('div');
+    nameHint.className = 'form-text text-danger d-none';
+    nameHint.textContent = 'Only letters (A-Z, a-z) and spaces are allowed in the name.';
+    nameInput.insertAdjacentElement('afterend', nameHint);
+    let nameHintTimer;
+
+    function flashNameHint() {
+        nameHint.classList.remove('d-none');
+        clearTimeout(nameHintTimer);
+        nameHintTimer = setTimeout(() => nameHint.classList.add('d-none'), 2200);
+    }
+
+    // 1) Stop an invalid character BEFORE it is inserted (typing)
+    nameInput.addEventListener('beforeinput', (e) => {
+        if (!e.inputType || !e.inputType.startsWith('insert') || !e.data) return;
+        const pos = nameInput.selectionStart;
+        const badChar = /[^A-Za-z ]/.test(e.data);
+        const badSpace = e.data === ' ' && (pos === 0 || nameInput.value[pos - 1] === ' ');
+        if (badChar || badSpace) {
+            e.preventDefault();
+            if (badChar) flashNameHint();
+        }
+    });
+
+    // 2) Clean anything that still gets in (paste, drag-and-drop, autofill)
+    nameInput.addEventListener('input', () => {
+        const before = nameInput.value;
+        const after = before.replace(/[^A-Za-z ]/g, '').replace(/^ +/, '').replace(/ {2,}/g, ' ');
+        if (after !== before) {
+            const caret = Math.max((nameInput.selectionStart || 0) - (before.length - after.length), 0);
+            nameInput.value = after;
+            nameInput.setSelectionRange(caret, caret);
+            flashNameHint();
+        }
+    });
 
     form.addEventListener('input', syncValidity);
     form.addEventListener('change', syncValidity);
