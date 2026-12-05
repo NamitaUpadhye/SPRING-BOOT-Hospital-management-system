@@ -301,6 +301,29 @@
         wrap.classList.toggle('d-none', exists);
     }
 
+    // ---------- Gender radio buttons (built in JavaScript; the HTML dropdown stays untouched) ----------
+    // The original <select id="gender"> is hidden and kept in sync, so the validation and save code are unchanged.
+    function syncGender() {
+        const sel = $('#gender');
+        if (!sel) return;
+        $$('input[name="genderRadio"]').forEach(r => { r.checked = (r.value === sel.value); });
+    }
+
+    (function buildGenderRadios() {
+        const sel = $('#gender');
+        if (!sel) return;
+        sel.classList.add('d-none');
+        const group = document.createElement('div');
+        group.className = 'gender-group d-flex flex-wrap gap-3';
+        group.innerHTML = ['Male', 'Female', 'Other'].map(v => `
+            <div class="form-check">
+                <input class="form-check-input" type="radio" name="genderRadio" id="gender${v}" value="${v}">
+                <label class="form-check-label" for="gender${v}">${v}</label>
+            </div>`).join('');
+        sel.after(group);
+        group.addEventListener('change', (e) => { sel.value = e.target.value; });
+    })();
+
     function openForm(patient) {
         form.reset();
         form.classList.remove('was-validated');
@@ -321,6 +344,7 @@
             $('#patientId').value = '';
             $('#admissionDate').value = todayISO();
         }
+        syncGender();
         syncValidity();
         patientModal.show();
     }
