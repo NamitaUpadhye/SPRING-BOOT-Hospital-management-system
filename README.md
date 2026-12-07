@@ -103,13 +103,15 @@ curl "http://localhost:8080/api/v1/patients/reports/doctor?doctor=Dr.%20Meera%20
 
 
 
-<img width="1475" height="912" alt="Screenshot 2026-11-29 223232" src="https://github.com/user-attachments/assets/139618de-dff9-4a96-a09b-166dfa564d13" />
+<img width="1475" height="912" alt="Screenshot 2026-11-29 223232" src="https://github.com/user-attachments/assets/c65c9842-0cf9-45e3-9efe-77f1b6eb53bc" />
+
+<img width="1622" height="672" alt="Screenshot 2026-11-29 214141" src="https://github.com/user-attachments/assets/ab355af8-abc4-4007-b1fd-97b9e857a092" />
+
+<img width="796" height="657" alt="Screenshot 2026-11-29 223640" src="https://github.com/user-attachments/assets/57b17748-7cc8-47ce-9832-3ce20bdf1854" />
+
+<img width="792" height="651" alt="Screenshot 2026-11-29 223516" src="https://github.com/user-attachments/assets/73ae0399-96bf-4145-9fe8-8d33e5b6f595" />
 
 
-<img width="792" height="362" alt="Screenshot 2026-11-29 223920" src="https://github.com/user-attachments/assets/7feac293-c754-4af0-a63a-51bee950d4fb" />
 
-<img width="793" height="472" alt="Screenshot 2026-11-29 224051" src="https://github.com/user-attachments/assets/06d26527-c925-44e1-9960-bc49ec5107de" />
-
-<img width="792" height="651" alt="Screenshot 2026-11-29 223516" src="https://github.com/user-attachments/assets/5603cd70-9bb6-4cc6-86fa-56f5595fd992" />
 
 
